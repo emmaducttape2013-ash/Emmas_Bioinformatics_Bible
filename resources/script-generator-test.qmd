@@ -1,0 +1,67 @@
+---
+title: "Script Generator Playground"
+subtitle: "Interactive bioinformatics script generation"
+toc: false
+---
+
+## SLURM Script Generator
+
+Customize your job parameters and download
+a personalized submission script.
+
+```{=html}
+<div class="script-generator" id="slurm-generator">
+
+    <h3>⚙️ Job Configuration</h3>
+
+    <div class="generator-fields">
+
+        <div class="generator-field">
+            <label for="job-name">Job Name</label>
+            <input type="text" id="job-name"
+                   value="test_analysis">
+        </div>
+
+        <div class="generator-field">
+            <label for="cpus">CPUs</label>
+            <input type="number" id="cpus"
+                   value="8" min="1" step="1">
+        </div>
+
+        <div class="generator-field">
+            <label for="memory">Memory (GB)</label>
+            <input type="number" id="memory"
+                   value="16" min="1" step="1">
+        </div>
+
+        <div class="generator-field">
+            <label for="walltime">Walltime</label>
+            <input type="text" id="walltime"
+                   value="04:00:00">
+        </div>
+
+    </div>
+
+    <h3>💻 Generated Script</h3>
+
+    <pre class="generator-preview"><code
+        id="script-preview"></code></pre>
+
+    <div class="generator-actions">
+
+        <button type="button" id="copy-script">
+            Copy Script
+        </button>
+
+        <button type="button" id="download-script">
+            Download .sh
+        </button>
+
+    </div>
+
+    <p id="generator-status" role="status"></p>
+
+</div>
+
+<script src="../js/script-generator.js" defer></script>
+```

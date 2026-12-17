@@ -1,0 +1,158 @@
+
+---
+title: "Analysis Name"
+description: "A short description of the analysis."
+date-modified: last-modified
+toc: true
+toc-depth: 3
+number-sections: false
+---
+
+::: {.protocol-tags}
+
+[Analysis Type]{.protocol-tag .tag-analysis}
+
+[HPCC]{.protocol-tag .tag-platform}
+
+[Bash]{.protocol-tag .tag-language}
+
+[Paired-end]{.protocol-tag .tag-sequencing}
+
+:::
+
+
+## Overview
+
+Describe the purpose of this analysis.
+
+Explain what biological questions it can answer
+and when it should be used.
+
+
+## Workflow Overview
+
+Insert a workflow diagram here.
+
+
+## Prerequisites
+
+### Input files
+
+| File | Description |
+|---|---|
+| Input file | Describe the required input |
+
+### Reference files
+
+Describe required reference genomes, indexes,
+annotation files, or other resources.
+
+
+::: {.software-box}
+
+### 📦 Required Software
+
+| Software | Version | Purpose |
+|---|---|---|
+| Software | Version | Description |
+
+```bash
+# Load required software
+```
+
+:::
+
+
+## Step 1. First analysis step
+
+### Purpose
+
+Explain why this step is necessary.
+
+### Command
+
+```bash
+# Insert command here
+```
+
+::: {.doc-callout .command-note}
+#### 💻 Command Breakdown
+
+| Argument | Description |
+|---|---|
+| Argument | Explain its purpose |
+:::
+
+::: {.doc-callout .science-note}
+#### 🔬 Behind the Science
+
+Explain the biological reasoning behind this step.
+:::
+
+::: {.doc-callout .output-note}
+#### ✅ Expected Output
+
+Describe the expected output files and how to
+verify that the command completed successfully.
+:::
+
+::: {.doc-callout .emma-note}
+#### 💡 Emma's Notes
+
+Add personal recommendations and useful tips.
+:::
+
+
+## Step 2. Next analysis step
+
+Repeat the same structure as needed.
+
+
+## Quality Control
+
+Describe how to evaluate the quality of the
+analysis and identify potential problems.
+
+
+## Troubleshooting
+
+::: {.doc-callout .troubleshooting-note}
+#### 🐛 Common Error
+
+**Error message:**
+
+```text
+Insert error message here
+```
+
+**Cause:**
+
+Explain the underlying problem.
+
+**Solution:**
+
+```bash
+# Insert solution here
+```
+
+:::
+
+
+## Output Files
+
+| File | Description | Downstream use |
+|---|---|---|
+| Output file | Description | Purpose |
+
+
+## Complete Analysis Scripts
+
+Insert downloadable script cards here.
+
+
+## References and Resources
+
+- Software documentation
+- Relevant publications
+- Related protocols
+

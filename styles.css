@@ -1,0 +1,1747 @@
+/* ==================================================
+   EMMA'S BIOINFORMATICS BIBLE
+   Global Design System
+   ================================================== */
+
+
+/* ==================================================
+   1. ROOT VARIABLES
+   ================================================== */
+
+:root {
+    /* Pastel color palette */
+    --pastel-blue: #CCDCFD;
+    --periwinkle: #BBBEFE;
+    --soft-indigo: #9EA3F5;
+    --lavender: #E8BFFB;
+    --orchid-pink: #F2A5E8;
+    --lilac: #D099E2;
+
+    /* Brand colors */
+    --primary: #51468C;
+    --primary-dark: #30274F;
+    --accent: var(--soft-indigo);
+    --accent-light: var(--lavender);
+
+    /* Background colors */
+    --background: #FFFFFF;
+    --background-light: #F8F6FD;
+    --sidebar-background: #F8F6FD;
+
+    /* Text colors */
+    --text-color: #30274F;
+    --text-muted: #6B647C;
+    --text-light: #FFFFFF;
+
+    /* Gradients */
+    --gradient-main: linear-gradient(
+        120deg,
+        var(--pastel-blue),
+        var(--periwinkle),
+        var(--lavender),
+        var(--orchid-pink)
+    );
+
+    /* Code blocks */
+    --code-background: #30274F;
+    --code-text: #F8F6FD;
+
+    /* Typography */
+    --font-main: Arial, Helvetica, sans-serif;
+    --font-code: "Fira Code", Consolas, monospace;
+
+    /* Layout */
+    --content-width: 1100px;
+    --section-padding: 50px;
+    --border-radius: 12px;
+
+    /* Animation */
+    --transition: 0.2s ease;
+}
+
+
+/* ==================================================
+   2. GLOBAL STYLES
+   ================================================== */
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    background-color: var(--background);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+a {
+    color: var(--primary);
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+::selection {
+    background-color: var(--lavender);
+    color: var(--primary-dark);
+}
+
+
+/* ==================================================
+   3. NAVIGATION BAR
+   ================================================== */
+
+.navbar {
+    background: var(--gradient-main) !important;
+    border-bottom: 1px solid var(--periwinkle);
+}
+
+.navbar-brand {
+    color: var(--primary-dark) !important;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.navbar .nav-link {
+    color: var(--primary-dark) !important;
+}
+
+.navbar .nav-link:hover {
+    color: var(--primary) !important;
+}
+
+.navbar .nav-link.active {
+    font-weight: 700;
+}
+
+#quarto-search {
+    color: var(--primary-dark);
+}
+
+
+/* ==================================================
+   4. SIDEBAR
+   ================================================== */
+
+#quarto-sidebar {
+    background-color: var(--sidebar-background);
+    border-right: 1px solid #E5DFF0;
+}
+
+.sidebar-title {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.sidebar-item-text {
+    color: var(--text-color);
+    font-size: 0.92rem;
+}
+
+.sidebar-item-text:hover {
+    color: var(--primary);
+}
+
+.sidebar-item-container .active {
+    background-color: var(--periwinkle);
+    color: var(--primary-dark) !important;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.sidebar-section > .sidebar-item-container {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.sidebar-item-container {
+    padding: 5px 8px;
+}
+
+.sidebar-item-text {
+    line-height: 1.5;
+}
+
+.sidebar-section {
+    margin-bottom: 10px;
+}
+
+.sidebar-item-container .active {
+    padding: 5px 10px;
+}
+
+/* ==================================================
+   5. HOMEPAGE HERO
+   ================================================== */
+
+.bible-hero {
+    background: var(--gradient-main);
+    border-radius: var(--border-radius);
+    padding: 45px 40px;
+    margin: 20px 0 40px;
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.hero-eyebrow {
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.bible-hero h1 {
+    color: var(--primary-dark);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.hero-description {
+    color: var(--text-color);
+    font-size: 1rem;
+    max-width: 650px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: var(--primary-dark);
+    color: var(--text-light) !important;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: var(--transition);
+}
+
+.hero-button:hover {
+    background-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* Hero illustration */
+
+.hero-content {
+    min-width: 0;
+}
+
+.hero-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.hero-illustration svg {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    overflow: visible;
+}
+
+
+/* SVG typography */
+
+.svg-panel-title {
+    font-family: var(--font-main);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    fill: var(--primary);
+}
+
+.svg-terminal-text {
+    font-family: var(--font-code);
+    font-size: 10.5px;
+}
+
+/* ==================================================
+   HERO ANIMATIONS
+   ================================================== */
+
+
+/* Sequencing reads */
+
+@keyframes read-fade {
+    0%, 100% {
+        opacity: 0.35;
+    }
+
+    45%, 75% {
+        opacity: 1;
+    }
+}
+
+.sequencing-read {
+    animation: read-fade 4s ease-in-out infinite;
+}
+
+.read-1 {
+    animation-delay: 0s;
+}
+
+.read-2 {
+    animation-delay: 0.6s;
+}
+
+.read-3 {
+    animation-delay: 1.2s;
+}
+
+.read-4 {
+    animation-delay: 1.8s;
+}
+
+
+/* Blinking terminal cursor */
+
+@keyframes cursor-blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.terminal-cursor {
+    animation: cursor-blink 1.2s step-end infinite;
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sequencing-read,
+    .terminal-cursor {
+        animation: none;
+    }
+
+}
+
+/* ==================================================
+   6. DOCUMENTATION CARDS
+   ================================================== */
+
+.documentation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px 0 50px;
+}
+
+.doc-card {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 3px 10px rgba(48, 39, 79, 0.06);
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.doc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(48, 39, 79, 0.15);
+}
+
+.doc-card h3 {
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    margin: 12px 0;
+}
+
+.doc-card p {
+    color: var(--text-color);
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.doc-card a {
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: auto;
+}
+
+.doc-card a:hover {
+    text-decoration: underline;
+}
+
+.doc-icon {
+    width: 42px;
+    height: 42px;
+    stroke: var(--primary-dark);
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Individual card colors */
+
+.card-pipelines {
+    background-color: var(--pastel-blue);
+}
+
+.card-scripts {
+    background-color: var(--periwinkle);
+}
+
+.card-hpcc {
+    background-color: var(--soft-indigo);
+}
+
+.card-troubleshooting {
+    background-color: var(--lavender);
+}
+
+.card-genomes {
+    background-color: var(--orchid-pink);
+}
+
+.card-submission {
+    background-color: var(--lilac);
+}
+
+
+/* ==================================================
+   7. CODE BLOCKS
+   ================================================== */
+
+pre,
+div.sourceCode,
+pre.sourceCode {
+    background-color: var(--code-background);
+    border-radius: 8px;
+}
+
+pre code {
+    color: var(--code-text);
+    font-family: var(--font-code);
+    font-size: 0.88rem;
+}
+
+:not(pre) > code {
+    background-color: var(--background-light);
+    color: var(--primary);
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.code-copy-button {
+    color: var(--pastel-blue);
+}
+
+
+/* ==================================================
+   8. TERMINAL CALLOUT
+   ================================================== */
+
+.terminal-box {
+    background-color: var(--primary-dark);
+    color: var(--code-text);
+    font-family: var(--font-code);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    margin: 30px 0;
+}
+
+.terminal-prompt {
+    color: var(--periwinkle);
+}
+
+.terminal-command {
+    color: var(--orchid-pink);
+}
+
+.terminal-output {
+    color: var(--code-text);
+}
+
+
+/* ==================================================
+   9. FOOTER
+   ================================================== */
+
+.nav-footer {
+    background-color: var(--primary-dark);
+    color: var(--lavender);
+    padding: 20px;
+}
+
+.nav-footer a {
+    color: var(--lavender);
+}
+
+
+/* ==================================================
+   10. RESPONSIVE LAYOUT
+   ================================================== */
+
+@media (max-width: 1000px) {
+    .documentation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .documentation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bible-hero {
+        padding: 30px 20px;
+    }
+}
+
+/* Hide default title on homepage only */
+
+body:has(.bible-hero) #title-block-header {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+
+    .bible-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-illustration svg {
+        max-width: 300px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .bible-hero {
+        padding: 30px 20px;
+    }
+
+    .hero-illustration svg {
+        max-width: 250px;
+    }
+
+}
+
+
+/* ==================================================
+   11. DOCUMENTATION CALLOUTS
+   ================================================== */
+
+.doc-callout {
+    --callout-color: var(--primary);
+    --callout-background: var(--background-light);
+
+    background-color: var(--callout-background);
+    border-left: 4px solid var(--callout-color);
+    border-radius: var(--border-radius);
+    padding: 20px 24px;
+    margin: 25px 0;
+}
+
+.doc-callout h3,
+.doc-callout h4 {
+    color: var(--callout-color);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border: none;
+}
+
+.doc-callout p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Emma's Notes */
+
+.emma-note {
+    --callout-color: #51468C;
+    --callout-background: #EEEDFF;
+}
+
+
+/* Troubleshooting */
+
+.troubleshooting-note {
+    --callout-color: #963C80;
+    --callout-background: #FCE7F5;
+}
+
+
+/* Important */
+
+.important-note {
+    --callout-color: #95651F;
+    --callout-background: #FFF4DF;
+}
+
+
+/* Behind the Science */
+
+.science-note {
+    --callout-color: #405D9A;
+    --callout-background: #EAF0FF;
+}
+
+
+/* Command Breakdown */
+
+.command-note {
+    --callout-color: #78469B;
+    --callout-background: #F3E6FC;
+}
+
+
+/* Expected Output */
+
+.output-note {
+    --callout-color: #33765E;
+    --callout-background: #E6F5EF;
+}
+
+
+/* ==================================================
+   12. PROTOCOL METADATA
+   ================================================== */
+
+.protocol-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0 20px;
+}
+
+.protocol-tag {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.tag-analysis {
+    background-color: var(--pastel-blue);
+}
+
+.tag-platform {
+    background-color: var(--periwinkle);
+}
+
+.tag-language {
+    background-color: var(--lavender);
+}
+
+.tag-sequencing {
+    background-color: var(--orchid-pink);
+}
+
+.tag-other {
+    background-color: var(--lilac);
+}
+
+.protocol-updated {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+
+/* ==================================================
+   13. SOFTWARE REQUIREMENTS
+   ================================================== */
+
+.software-box {
+    background-color: var(--background-light);
+    border: 1px solid var(--periwinkle);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.software-box h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.software-box table {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.software-box th {
+    background-color: var(--periwinkle);
+    color: var(--primary-dark);
+    border-bottom: none;
+}
+
+.software-box td {
+    vertical-align: middle;
+}
+
+.software-version {
+    background-color: var(--lavender);
+    color: var(--primary-dark);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-family: var(--font-code);
+}
+
+
+/* ==================================================
+   14. WORKFLOW DIAGRAMS
+   ================================================== */
+
+.workflow-box {
+    background-color: var(--background-light);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.workflow-box h3 {
+    margin-top: 0;
+}
+
+.workflow-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.workflow-step {
+    flex: 1;
+    min-width: 100px;
+    padding: 15px 10px;
+    text-align: center;
+    border-radius: 8px;
+    color: var(--primary-dark);
+}
+
+.workflow-step strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.workflow-step small {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 5px;
+}
+
+.workflow-arrow {
+    color: var(--primary);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.step-blue {
+    background-color: var(--pastel-blue);
+}
+
+.step-periwinkle {
+    background-color: var(--periwinkle);
+}
+
+.step-indigo {
+    background-color: var(--soft-indigo);
+}
+
+.step-lavender {
+    background-color: var(--lavender);
+}
+
+.step-pink {
+    background-color: var(--orchid-pink);
+}
+
+.step-lilac {
+    background-color: var(--lilac);
+}
+
+@media (max-width: 600px) {
+    .workflow-diagram {
+        flex-direction: column;
+    }
+
+    .workflow-step {
+        width: 100%;
+    }
+
+    .workflow-arrow {
+        transform: rotate(90deg);
+    }
+}
+
+
+/* ==================================================
+   15. DOWNLOADABLE SCRIPT CARDS
+   ================================================== */
+
+.script-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    margin: 20px 0;
+    background-color: var(--background-light);
+    border: 1px solid var(--lilac);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.script-card:hover {
+    box-shadow: 0 4px 12px rgba(48, 39, 79, 0.12);
+    transform: translateY(-2px);
+}
+
+.script-icon {
+    background-color: var(--lavender);
+    color: var(--primary);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1.5rem;
+}
+
+.script-info {
+    flex: 1;
+}
+
+.script-name {
+    color: var(--primary-dark);
+    font-family: var(--font-code);
+    font-weight: 700;
+}
+
+.script-description {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.script-download {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ==================================================
+   16. INLINE CODE STYLING
+   ================================================== */
+
+:not(pre) > code {
+    background-color: #E8E5FA;
+    color: #51468C;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+/* Inline code within documentation callouts */
+
+.doc-callout :not(pre) > code {
+    color: var(--callout-color);
+    background-color: color-mix(
+        in srgb,
+        var(--callout-color) 12%,
+        transparent
+    );
+    font-weight: 600;
+}
+
+
+/* ==================================================
+   17. INTERACTIVE SCRIPT GENERATOR
+   ================================================== */
+
+.script-generator {
+    background-color: var(--background-light);
+    border: 1px solid var(--periwinkle);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 25px 0;
+}
+
+.script-generator h3 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+
+/* Input layout */
+
+.generator-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0 30px;
+}
+
+.generator-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.generator-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.generator-field input,
+.generator-field select,
+.generator-field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--periwinkle);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--primary-dark);
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+.generator-field input:focus,
+.generator-field select:focus,
+.generator-field textarea:focus {
+    outline: 2px solid var(--soft-indigo);
+    border-color: var(--primary);
+}
+
+
+/* Script preview */
+
+.generator-preview {
+    background-color: #252535;
+    color: #F0EDF8;
+    padding: 20px;
+    border-radius: 10px;
+    overflow: auto;
+    max-height: 500px;
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.generator-preview code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+
+/* Buttons */
+
+.generator-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.generator-actions button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.generator-actions button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.generator-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#copy-script {
+    background-color: var(--lavender);
+    color: var(--primary-dark);
+}
+
+#generator-status {
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-top: 12px;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .generator-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==================================================
+   18. BIOINFORMATICS TOOLKIT
+   ================================================== */
+
+.toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 25px 0 35px;
+}
+
+.toolkit-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--background-light);
+    border: 1px solid var(--periwinkle);
+    border-radius: 14px;
+    padding: 24px;
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+a.toolkit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(81, 70, 140, 0.12);
+    border-color: var(--soft-indigo);
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.toolkit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+}
+
+.toolkit-card h3 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin: 0 0 10px;
+}
+
+.toolkit-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.toolkit-link {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.toolkit-coming-soon {
+    opacity: 0.65;
+}
+
+.toolkit-coming-soon .toolkit-link {
+    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toolkit-card {
+        transition: none;
+    }
+
+    a.toolkit-card:hover {
+        transform: none;
+    }
+}
+
+
+/* ==================================================
+   19. ANALYSIS BUILDER
+   ================================================== */
+
+.generator-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: #EEEDFF;
+    border-left: 4px solid var(--soft-indigo);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 30px;
+}
+
+.generator-summary code {
+    overflow-wrap: anywhere;
+}
+
+.generator-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border-radius: 10px;
+    background-color: var(--pastel-blue);
+    color: var(--primary-dark);
+}
+
+.generator-stat:nth-child(2) {
+    background-color: var(--lavender);
+}
+
+.generator-stat span {
+    font-size: 0.85rem;
+}
+
+.generator-stat strong {
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+}
+
+.generator-advanced {
+    border: 1px solid var(--periwinkle);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 25px 0;
+}
+
+.generator-advanced summary {
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.generator-full-width {
+    grid-column: 1 / -1;
+}
+
+.generator-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#chipseq-status {
+    font-size: 0.85rem;
+    color: var(--primary);
+}
+
+#chipseq-status[data-state="error"] {
+    color: #A12C51;
+}
+
+#chipseq-status[data-state="valid"] {
+    color: #33765E;
+}
+
+/* ==================================================
+   20. GENERATED ANALYSIS SCRIPTS
+   ================================================== */
+
+#alignment-generator .generator-preview {
+    max-height: 600px;
+    overflow: auto;
+}
+
+#alignment-generator .generator-preview code {
+    white-space: pre;
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+#copy-alignment {
+    background-color: var(--lavender);
+    color: var(--primary-dark);
+}
+
+#alignment-status {
+    font-size: 0.85rem;
+    margin-top: 12px;
+}
+
+#alignment-status[data-state="valid"] {
+    color: #33765E;
+}
+
+#alignment-status[data-state="error"] {
+    color: #A12C51;
+}
+
+
+/* ==================================================
+   22. NORMALIZATION CALCULATOR
+   ================================================== */
+
+#normalization-results[hidden] {
+    display: none !important;
+}
+
+
+/* File upload area */
+
+.file-upload-zone {
+    background-color: #EEEDFF;
+    border: 2px dashed var(--soft-indigo);
+    border-radius: 14px;
+    padding: 30px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.file-upload-zone h4 {
+    color: var(--primary);
+    margin: 8px 0;
+}
+
+.file-upload-zone p {
+    color: var(--primary-dark);
+    font-size: 0.9rem;
+}
+
+.file-upload-zone input[type="file"] {
+    max-width: 100%;
+    margin: 15px 0;
+    font-family: var(--font-main);
+    color: var(--primary-dark);
+}
+
+.file-upload-zone input[type="file"]::file-selector-button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    margin-right: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.file-upload-zone input[type="file"]::file-selector-button:hover {
+    background-color: var(--primary-dark);
+}
+
+#uploaded-filename {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* Dataset summary */
+
+.normalization-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.normalization-stats .generator-stat:nth-child(1) {
+    background-color: var(--pastel-blue);
+}
+
+.normalization-stats .generator-stat:nth-child(2) {
+    background-color: var(--periwinkle);
+}
+
+.normalization-stats .generator-stat:nth-child(3) {
+    background-color: var(--lavender);
+}
+
+.normalization-stats .generator-stat:nth-child(4) {
+    background-color: var(--orchid-pink);
+}
+
+.normalization-stats strong {
+    overflow-wrap: anywhere;
+}
+
+
+/* Validation messages */
+
+.validation-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px 0 30px;
+}
+
+.validation-message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 4px solid;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.validation-success {
+    background-color: #E6F5EF;
+    color: #33765E;
+    border-color: #33765E;
+}
+
+.validation-error {
+    background-color: #FCE7F5;
+    color: #A12C51;
+    border-color: #A12C51;
+}
+
+.validation-warning {
+    background-color: #FFF4DF;
+    color: #95651F;
+    border-color: #95651F;
+}
+
+.generator-status[data-state="warning"] {
+    color: #95651F;
+}
+
+
+/* Fragment count table */
+
+.normalization-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--periwinkle);
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.normalization-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.normalization-table th {
+    background-color: var(--primary);
+    color: white;
+    padding: 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.normalization-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #E8E5FA;
+    color: var(--primary-dark);
+}
+
+.normalization-table td:nth-child(2),
+.normalization-table td:nth-child(3) {
+    text-align: right;
+}
+
+.normalization-table tbody tr:nth-child(odd) {
+    background-color: #FFFFFF;
+}
+
+.normalization-table tbody tr:nth-child(even) {
+    background-color: #F5F2FC;
+}
+
+.normalization-table tbody tr:hover {
+    background-color: #EEEDFF;
+}
+
+.normalization-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.normalization-table .table-status-valid {
+    color: #33765E;
+    font-weight: 600;
+}
+
+.normalization-table .table-status-error {
+    color: #A12C51;
+    font-weight: 600;
+}
+
+.normalization-table .table-status-warning {
+    color: #95651F;
+    font-weight: 600;
+}
+
+
+/* Clear button */
+
+#clear-normalization {
+    background-color: var(--lavender);
+    color: var(--primary-dark);
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+
+    .normalization-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .file-upload-zone {
+        padding: 20px;
+    }
+
+    .normalization-table {
+        font-size: 0.8rem;
+    }
+
+}
+
+
+/* ==================================================
+   23. NORMALIZATION CALCULATIONS AND CHARTS
+   ================================================== */
+
+#calculated-results[hidden] {
+    display: none !important;
+}
+
+
+/* Normalization formulas */
+
+.normalization-formula {
+    background-color: #EEEDFF;
+    border-left: 4px solid var(--soft-indigo);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+}
+
+.normalization-formula p {
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    color: var(--primary-dark);
+    margin: 8px 0;
+}
+
+
+/* Sorting controls */
+
+.chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0 20px;
+}
+
+.chart-controls label {
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.chart-controls select {
+    background-color: white;
+    color: var(--primary-dark);
+    border: 1px solid var(--periwinkle);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    max-width: 100%;
+}
+
+.chart-controls select:focus {
+    outline: 2px solid var(--soft-indigo);
+    outline-offset: 2px;
+}
+
+
+/* Shared chart container */
+
+.normalization-chart {
+    background-color: white;
+    border: 1px solid var(--periwinkle);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.normalization-chart h3 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+.chart-description {
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+
+/* Chart legend */
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 15px 0 25px;
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--primary-dark);
+}
+
+.legend-swatch {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+.mouse-swatch {
+    background-color: var(--soft-indigo);
+}
+
+.fly-swatch {
+    background-color: var(--orchid-pink);
+}
+
+
+/* Individual chart rows */
+
+.distribution-row,
+.factor-row {
+    margin-bottom: 20px;
+}
+
+.distribution-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px 12px;
+    margin-bottom: 7px;
+}
+
+.chart-sample-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    overflow-wrap: anywhere;
+}
+
+.chart-value {
+    font-size: 0.8rem;
+    font-family: var(--font-code);
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+}
+
+
+/* Stacked fragment distribution chart */
+
+.distribution-track {
+    display: flex;
+    height: 32px;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #EEEDFF;
+}
+
+.distribution-mouse,
+.distribution-fly {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.distribution-mouse {
+    background-color: var(--soft-indigo);
+}
+
+.distribution-fly {
+    background-color: var(--orchid-pink);
+}
+
+.distribution-mouse:hover,
+.distribution-fly:hover {
+    filter: brightness(0.95);
+}
+
+
+/* Percentage axis */
+
+.distribution-axis {
+    display: flex;
+    justify-content: space-between;
+    color: var(--primary);
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--periwinkle);
+    padding-top: 8px;
+}
+
+
+/* Normalization factor chart */
+
+.factor-track {
+    position: relative;
+    height: 28px;
+    background-color: #EEEDFF;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.factor-bar {
+    height: 100%;
+    background-color: var(--lilac);
+    border-radius: 6px;
+}
+
+.factor-bar:hover {
+    filter: brightness(0.95);
+}
+
+.factor-reference-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dashed var(--primary-dark);
+    z-index: 1;
+}
+
+
+/* Dynamic normalization factor axis */
+
+.factor-axis {
+    position: relative;
+    height: 30px;
+    border-top: 1px solid var(--periwinkle);
+    margin-top: 8px;
+}
+
+.factor-axis-tick {
+    position: absolute;
+    top: 8px;
+    transform: translateX(-50%);
+    color: var(--primary);
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+}
+
+.factor-axis-tick:first-child {
+    transform: none;
+}
+
+.factor-axis-tick:last-child {
+    transform: translateX(-100%);
+}
+
+
+/* Calculated results table */
+
+.calculated-table td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.calculated-table th:not(:first-child) {
+    text-align: right;
+}
+
+.calculated-table .norm-factor-cell {
+    font-family: var(--font-code);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.calculation-note {
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-style: italic;
+    margin-top: 10px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+
+    .normalization-chart {
+        padding: 16px;
+    }
+
+    .distribution-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chart-value {
+        font-size: 0.75rem;
+    }
+
+    .distribution-mouse,
+    .distribution-fly {
+        font-size: 0.65rem;
+    }
+
+    .chart-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chart-controls select {
+        width: 100%;
+    }
+
+}

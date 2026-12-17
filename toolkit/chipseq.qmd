@@ -1,0 +1,629 @@
+---
+title: "ChIP-seq Analysis Builder"
+subtitle: "Paired-end ChIP-seq with Drosophila spike-in"
+toc: false
+---
+
+::: {.protocol-tags}
+[ChIP-seq]{.protocol-tag .tag-analysis}
+[HPCC]{.protocol-tag .tag-platform}
+[Bash]{.protocol-tag .tag-language}
+[Paired-end]{.protocol-tag .tag-sequencing}
+[Spike-in]{.protocol-tag .tag-other}
+:::
+
+## Analysis Workflow
+
+```{=html}
+<div class="workflow-box">
+    <div class="workflow-diagram">
+
+        <div class="workflow-step step-blue">
+            Project Setup
+        </div>
+
+        <span class="workflow-arrow">→</span>
+
+        <div class="workflow-step step-periwinkle">
+            Alignment
+        </div>
+
+        <span class="workflow-arrow">→</span>
+
+        <div class="workflow-step step-lavender">
+            Fragment Counts
+        </div>
+
+        <span class="workflow-arrow">→</span>
+
+        <div class="workflow-step step-pink">
+            Calculate Factors
+        </div>
+
+        <span class="workflow-arrow">→</span>
+
+        <div class="workflow-step step-lilac">
+            Normalize
+        </div>
+
+    </div>
+</div>
+```
+
+::: {.doc-callout .science-note}
+#### 🔬 About this pipeline
+
+This workflow uses a combined mouse (mm9) and
+Drosophila (dm6) reference genome to align ChIP-seq
+reads, quantify spike-in fragments, and generate
+spike-in-normalized signal tracks.
+:::
+
+## Step 1: Project Configuration
+
+```{=html}
+<div class="script-generator" id="chipseq-builder">
+
+    <h3>📁 Project Information</h3>
+
+    <div class="generator-fields">
+
+        <div class="generator-field">
+            <label for="project-id">NGS Project ID</label>
+            <input type="text" id="project-id"
+                   placeholder="NGS045">
+        </div>
+
+        <div class="generator-field">
+            <label for="parent-directory">
+                Parent Directory
+            </label>
+            <input type="text" id="parent-directory"
+                   placeholder="/path/to/project/parent">
+        </div>
+
+    </div>
+
+    <div class="generator-summary">
+        <strong>Project Directory</strong>
+        <code id="project-directory">Not configured</code>
+    </div>
+
+    <h3>🧪 Sample Information</h3>
+
+    <div class="generator-field">
+        <label for="sample-list">
+            Sample names (one per line)
+        </label>
+        <textarea id="sample-list" rows="8"
+                  placeholder="AcSMC3_162&#10;AcSMC3_305&#10;SMC3_162"></textarea>
+    </div>
+
+    <div class="generator-fields">
+
+        <div class="generator-stat">
+            <span>Total Samples</span>
+            <strong id="sample-count">0</strong>
+        </div>
+
+        <div class="generator-stat">
+            <span>SLURM Array</span>
+            <strong id="array-range">—</strong>
+        </div>
+
+    </div>
+
+    <h3>💻 SLURM Resources</h3>
+
+    <div class="generator-fields">
+
+        <div class="generator-field">
+            <label for="chipseq-cpus">CPUs</label>
+            <input type="number" id="chipseq-cpus"
+                   value="20" min="1" step="1">
+        </div>
+
+        <div class="generator-field">
+            <label for="chipseq-memory">Memory (GB)</label>
+            <input type="number" id="chipseq-memory"
+                   value="64" min="1" step="1">
+        </div>
+
+        <div class="generator-field">
+            <label for="chipseq-walltime">Walltime</label>
+            <input type="text" id="chipseq-walltime"
+                   value="48:00:00">
+        </div>
+
+        <div class="generator-field">
+            <label for="chipseq-email">
+                Email (optional)
+            </label>
+            <input type="email" id="chipseq-email"
+                   placeholder="username@msu.edu">
+        </div>
+
+    </div>
+
+    <details class="generator-advanced">
+
+        <summary>⚙️ Advanced Analysis Settings</summary>
+
+        <div class="generator-fields">
+
+            <div class="generator-field generator-full-width">
+                <label for="genome-index">
+                    Combined Bowtie2 Index
+                </label>
+                <input type="text" id="genome-index"
+                       value="/mnt/research/NGS/genomes/mm9_dm6_reference/mm9_dm6">
+            </div>
+
+            <div class="generator-field generator-full-width">
+                <label for="chrom-info">
+                    Chromosome Sizes File
+                </label>
+                <input type="text" id="chrom-info"
+                       value="/mnt/ufs18/rs-027/compbio/wanglab/jiaxin/software/SeqAnalysis/chromInfo/chromInfo_mm9.txt">
+            </div>
+
+            <div class="generator-field">
+                <label for="min-length">
+                    Minimum Read Length
+                </label>
+                <input type="number" id="min-length"
+                       value="20" min="1" step="1">
+            </div>
+
+            <div class="generator-field">
+                <label for="mapq">MAPQ Threshold</label>
+                <input type="number" id="mapq"
+                       value="30" min="0" max="255" step="1">
+            </div>
+
+            <div class="generator-field">
+                <label for="macs2-qvalue">MACS2 q-value</label>
+                <input type="number" id="macs2-qvalue"
+                       value="0.1" min="0" max="1" step="0.01">
+            </div>
+
+        </div>
+
+    </details>
+
+    <h3>Generated Sample Array</h3>
+
+    <pre class="generator-preview"><code
+        id="sample-array-preview"></code></pre>
+
+    <p id="chipseq-status" role="status"></p>
+
+</div>
+
+```
+
+
+## Step 2: Alignment and Peak Calling
+
+This script performs adapter trimming, combined
+mouse and Drosophila alignment, duplicate removal,
+mapping quality filtering, peak calling, and
+pre-spike-normalization bigWig generation.
+
+```{=html}
+<div class="script-generator" id="alignment-generator">
+
+    <h3>🧬 Alignment Script</h3>
+
+    <div class="generator-summary">
+        <strong>Generated Filename</strong>
+        <code id="alignment-filename">Not configured</code>
+    </div>
+
+    <h3>💻 Generated Script</h3>
+
+    <pre class="generator-preview"><code
+        id="alignment-preview">Loading template...</code></pre>
+
+    <div class="generator-actions">
+
+        <button type="button"
+                id="copy-alignment"
+                disabled>
+            Copy Script
+        </button>
+
+        <button type="button"
+                id="download-alignment"
+                disabled>
+            Download .sh
+        </button>
+
+    </div>
+
+    <p id="alignment-status" role="status"></p>
+
+</div>
+
+```
+
+::: {.doc-callout .important-note}
+#### ⚠️ Before submitting
+
+Review the generated script and verify that the
+reference files and sample directories exist on
+the HPCC.
+
+Create the logs directory in the project directory
+before submitting the script with sbatch.
+:::
+
+
+## Step 3: Spike-in Fragment Quantification
+
+After all alignment jobs have completed successfully,
+use this script to quantify the number of properly
+paired mouse and Drosophila fragments in each sample.
+
+The resulting TSV file will be used to calculate
+sample-specific spike-in normalization factors.
+
+```{=html}
+<div class="script-generator" id="fragment-generator">
+
+    <h3>📊 Fragment-Counting Script</h3>
+
+    <div class="generator-summary">
+        <strong>Generated Filename</strong>
+        <code id="fragment-filename">
+            Not configured
+        </code>
+    </div>
+
+    <div class="generator-summary">
+        <strong>Expected Output</strong>
+        <code id="fragment-output">
+            Not configured
+        </code>
+    </div>
+
+    <h3>💻 Generated Script</h3>
+
+    <pre class="generator-preview"><code
+        id="fragment-preview">Loading template...</code></pre>
+
+    <div class="generator-actions">
+
+        <button type="button"
+                id="copy-fragment"
+                disabled>
+            Copy Script
+        </button>
+
+        <button type="button"
+                id="download-fragment"
+                disabled>
+            Download .sh
+        </button>
+
+    </div>
+
+    <p id="fragment-status"
+       class="generator-status"
+       role="status"></p>
+
+</div>
+```
+
+::: {.doc-callout .important-note}
+#### ⚠️ Before running
+
+All alignment jobs must finish successfully before
+running the fragment-counting script.
+
+The script requires both the mouse and Drosophila
+BAM files generated during Step 2.
+:::
+
+::: {.doc-callout .command-note}
+#### 💻 Running the script
+
+Transfer the downloaded script to the Parent Directory on the HPCC and run
+it using Bash in an appropriate compute environment.
+
+```bash
+bash get_spike_norm_factors.sh
+```
+:::
+
+::: {.doc-callout .output-note}
+#### 📁 Expected output
+
+The resulting TSV file contains three columns:
+
+- Sample
+- Mouse_fragments
+- Fly_fragments
+
+Download this file from the HPCC for use in the
+spike-in normalization calculator.
+:::
+
+
+## Step 4: Spike-in Normalization Calculator
+
+Upload the fragment-counting TSV generated in Step 3
+to calculate sample-specific spike-in normalization
+factors.
+
+All calculations are performed locally in your browser.
+Your experimental data is not uploaded to a server.
+
+```{=html}
+<div class="script-generator" id="normalization-calculator">
+
+    <h3>📊 Spike-in Normalization Calculator</h3>
+
+    <div class="file-upload-zone">
+
+        <div class="upload-icon">📁</div>
+
+        <h4>Upload Fragment Counts</h4>
+
+        <p>
+            Select the TSV file generated by the
+            fragment-counting script.
+        </p>
+
+        <input type="file"
+               id="fragment-tsv"
+               accept=".tsv,.txt,text/tab-separated-values,text/plain">
+
+        <p id="uploaded-filename">
+            No file selected
+        </p>
+
+    </div>
+
+    <p id="normalization-status"
+       class="generator-status"
+       role="status">
+    </p>
+
+    <div id="normalization-results" hidden>
+
+        <h3>📋 Dataset Summary</h3>
+
+        <div class="normalization-stats">
+
+            <div class="generator-stat">
+                <span>Samples in File</span>
+                <strong id="uploaded-sample-count">0</strong>
+            </div>
+
+            <div class="generator-stat">
+                <span>Matched Samples</span>
+                <strong id="matched-sample-count">0</strong>
+            </div>
+
+            <div class="generator-stat">
+                <span>Total Mouse Fragments</span>
+                <strong id="total-mouse-fragments">0</strong>
+            </div>
+
+            <div class="generator-stat">
+                <span>Total Fly Fragments</span>
+                <strong id="total-fly-fragments">0</strong>
+            </div>
+
+        </div>
+
+        <h3>🔍 Validation Results</h3>
+
+        <div id="validation-results"
+             class="validation-results">
+        </div>
+
+        <h3>🧬 Fragment Counts</h3>
+
+        <div class="normalization-table-wrapper">
+
+            <table class="normalization-table">
+
+                <thead>
+                    <tr>
+                        <th>Sample</th>
+                        <th>Mouse Fragments</th>
+                        <th>Fly Fragments</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="fragment-table-body">
+                </tbody>
+
+            </table>
+
+        </div>
+
+<div id="calculated-results" hidden>
+
+    <h3>🧮 Normalization Method</h3>
+
+    <div class="normalization-formula">
+
+        <p>Mouse % = Mouse / (Mouse + Fly) × 100</p>
+
+        <p>Fly % = Fly / (Mouse + Fly) × 100</p>
+
+        <p>Normalization Factor = 1,000,000 / Fly</p>
+
+    </div>
+
+    <div class="normalization-stats">
+
+        <div class="generator-stat">
+            <span>Mean Fly Percentage</span>
+            <strong id="mean-fly-percent">—</strong>
+        </div>
+
+        <div class="generator-stat">
+            <span>Median Fly Percentage</span>
+            <strong id="median-fly-percent">—</strong>
+        </div>
+
+        <div class="generator-stat">
+            <span>Minimum Normalization Factor</span>
+            <strong id="min-norm-factor">—</strong>
+        </div>
+
+        <div class="generator-stat">
+            <span>Maximum Normalization Factor</span>
+            <strong id="max-norm-factor">—</strong>
+        </div>
+
+    </div>
+
+
+    <div class="chart-controls">
+
+        <label for="normalization-sort">
+            Display Order
+        </label>
+
+        <select id="normalization-sort">
+
+            <option value="project">
+                Project sample order
+            </option>
+
+            <option value="fly-ascending">
+                Fly percentage: low to high
+            </option>
+
+            <option value="fly-descending">
+                Fly percentage: high to low
+            </option>
+
+            <option value="factor-ascending">
+                Normalization factor: low to high
+            </option>
+
+            <option value="factor-descending">
+                Normalization factor: high to low
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="normalization-chart">
+
+        <h3>🧬 Relative Fragment Distribution</h3>
+
+        <p class="chart-description">
+            Percentage of mouse and Drosophila fragments
+            among the counted fragments from both genomes.
+        </p>
+
+        <div class="chart-legend">
+
+            <span>
+                <i class="legend-swatch mouse-swatch"></i>
+                Mouse
+            </span>
+
+            <span>
+                <i class="legend-swatch fly-swatch"></i>
+                Drosophila
+            </span>
+
+        </div>
+
+        <div id="fragment-distribution-chart"></div>
+
+    </div>
+
+
+    <div class="normalization-chart">
+
+        <h3>📊 Normalization Factors</h3>
+
+        <p class="chart-description">
+            The dashed reference line indicates a
+            normalization factor of 1.
+        </p>
+
+        <div id="normalization-factor-chart"></div>
+
+    </div>
+
+
+    <h3>📋 Calculated Results</h3>
+
+    <div class="normalization-table-wrapper">
+
+        <table class="normalization-table calculated-table">
+
+            <thead>
+                <tr>
+                    <th>Sample</th>
+                    <th>Total Fragments</th>
+                    <th>Mouse %</th>
+                    <th>Fly %</th>
+                    <th>Norm Factor</th>
+                </tr>
+            </thead>
+
+            <tbody id="calculated-table-body"></tbody>
+
+        </table>
+
+    </div>
+
+    <p class="calculation-note">
+        Percentages are displayed to two decimal places.
+        Normalization factors are displayed to nine decimal
+        places. Calculations retain full available precision.
+    </p>
+
+</div>
+
+        <div class="generator-actions">
+
+            <button type="button"
+                    id="clear-normalization">
+                Clear Data
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+::: {.doc-callout .science-note}
+#### 🧬 Why validate fragment counts?
+
+Spike-in normalization depends on accurately
+quantifying fragments originating from the
+experimental and spike-in genomes.
+
+Missing samples, incorrect sample identities,
+or zero spike-in fragment counts can prevent
+reliable normalization.
+
+Always review the fragment counts before
+calculating normalization factors.
+:::
+
+
+```{=html}
+<script src="../js/template-engine.js" defer></script>
+<script src="../js/chipseq-builder.js" defer></script>
+<script src="../js/normalization-calculator.js" defer></script>
+```
+
+

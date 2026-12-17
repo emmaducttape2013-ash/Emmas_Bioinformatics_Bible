@@ -1,0 +1,87 @@
+---
+title: "Bioinformatics Toolkit"
+subtitle: "Your analysis. Your parameters. Your script."
+toc: false
+---
+
+Welcome to the Bioinformatics Toolkit! These interactive
+tools are designed to simplify routine bioinformatics
+analyses while maintaining transparency, consistency,
+and reproducibility.
+
+## Sequencing Analysis
+
+```{=html}
+<div class="toolkit-grid">
+
+    <a href="chipseq.html" class="toolkit-card">
+        <div class="toolkit-icon step-blue">🧬</div>
+        <h3>ChIP-seq Analysis Builder</h3>
+        <p>
+            Generate customized scripts for alignment,
+            peak calling, fragment quantification,
+            and spike-in normalization.
+        </p>
+        <span class="toolkit-link">Open builder →</span>
+    </a>
+
+    <div class="toolkit-card toolkit-coming-soon">
+        <div class="toolkit-icon step-periwinkle">📊</div>
+        <h3>RNA-seq Analysis Builder</h3>
+        <p>
+            Generate scripts for alignment,
+            deduplication, and gene quantification.
+        </p>
+        <span class="toolkit-link">Coming soon</span>
+    </div>
+
+    <div class="toolkit-card toolkit-coming-soon">
+        <div class="toolkit-icon step-lavender">🔬</div>
+        <h3>HTGTS Analysis Builder</h3>
+        <p>
+            Process, filter, and visualize
+            HTGTS sequencing data.
+        </p>
+        <span class="toolkit-link">Coming soon</span>
+    </div>
+
+</div>
+```
+
+## General Utilities
+
+```{=html}
+<div class="toolkit-grid">
+
+    <a href="../resources/script-generator-test.html"
+       class="toolkit-card">
+        <div class="toolkit-icon step-pink">💻</div>
+        <h3>SLURM Script Generator</h3>
+        <p>
+            Create customized HPCC job submission scripts.
+        </p>
+        <span class="toolkit-link">Open generator →</span>
+    </a>
+
+    <div class="toolkit-card toolkit-coming-soon">
+        <div class="toolkit-icon step-lilac">🧮</div>
+        <h3>Spike-in Normalization Calculator</h3>
+        <p>
+            Calculate fragment percentages and
+            spike-in normalization factors.
+        </p>
+        <span class="toolkit-link">Coming soon</span>
+    </div>
+
+    <div class="toolkit-card toolkit-coming-soon">
+        <div class="toolkit-icon step-blue">📁</div>
+        <h3>File Utilities</h3>
+        <p>
+            Generate checksums, validate FASTQ files,
+            and rename sequencing data.
+        </p>
+        <span class="toolkit-link">Coming soon</span>
+    </div>
+
+</div>
+```

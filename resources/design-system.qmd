@@ -1,0 +1,130 @@
+---
+title: "Documentation Design System"
+subtitle: "Reusable components for the Bioinformatics Bible"
+toc: true
+---
+
+::: {.doc-callout .emma-note}
+#### 💡 Emma's Notes
+
+Always check your alignment statistics before moving
+on to downstream analysis.
+
+It is much easier to troubleshoot a poor-quality
+BAM file before spending hours running peak calling.
+:::
+
+## Protocol Metadata
+
+::: {.protocol-tags}
+
+[ChIP-seq]{.protocol-tag .tag-analysis}
+[HPCC]{.protocol-tag .tag-platform}
+[Bash]{.protocol-tag .tag-language}
+[Paired-end]{.protocol-tag .tag-sequencing}
+
+:::
+
+::: {.protocol-updated}
+Last updated: December 16, 2026
+:::
+
+
+::: {.software-box}
+
+### 📦 Required Software
+
+| Software | Version | Purpose |
+|---|---|---|
+| Cutadapt | [5.0]{.software-version} | Adapter trimming |
+| Bowtie2 | [2.5.1]{.software-version} | Read alignment |
+| SAMtools | [1.18]{.software-version} | BAM processing |
+| deepTools | [3.5.5]{.software-version} | Signal analysis |
+
+```bash
+module load cutadapt/5.0
+module load Bowtie2/2.5.1
+module load SAMtools/1.18
+module load deepTools/3.5.5
+```
+
+:::
+
+
+## Workflow Diagram
+
+```{=html}
+<div class="workflow-box">
+
+    <h3>Read Processing Workflow</h3>
+
+    <div class="workflow-diagram">
+
+        <div class="workflow-step step-blue">
+            <strong>FASTQ</strong>
+            <small>Raw reads</small>
+        </div>
+
+        <div class="workflow-arrow">&rarr;</div>
+
+        <div class="workflow-step step-periwinkle">
+            <strong>FASTQ</strong>
+            <small>Trimmed reads</small>
+        </div>
+
+        <div class="workflow-arrow">&rarr;</div>
+
+        <div class="workflow-step step-indigo">
+            <strong>SAM</strong>
+            <small>Aligned reads</small>
+        </div>
+
+        <div class="workflow-arrow">&rarr;</div>
+
+        <div class="workflow-step step-lavender">
+            <strong>BAM</strong>
+            <small>Processed reads</small>
+        </div>
+
+    </div>
+
+</div>
+```
+
+
+## Downloadable Script Cards
+
+```{=html}
+<div class="script-card">
+
+    <div class="script-icon">
+        &lt;/&gt;
+    </div>
+
+    <div class="script-info">
+
+        <div class="script-name">
+            test_script.sh
+        </div>
+
+        <div class="script-description">
+            Bash · Test download functionality
+        </div>
+
+    </div>
+
+    <a class="script-download"
+       href="../downloads/test/test_script.sh"
+       download>
+        Download &darr;
+    </a>
+
+</div>
+```
+
+
+
+
+
+
+

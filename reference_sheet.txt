@@ -1,0 +1,52 @@
+
+::: {.doc-callout .emma-note}
+#### 💡 Emma's Notes
+
+Add personal recommendations here.
+:::
+
+
+::: {.doc-callout .troubleshooting-note}
+#### 🐛 Troubleshooting
+
+**Error:**
+
+Describe the error message.
+
+**Cause:**
+
+Explain why the error occurs.
+
+**Solution:**
+
+Describe how to resolve the error.
+:::
+
+
+::: {.doc-callout .important-note}
+#### ⚠️ Important
+
+Add critical information here.
+:::
+
+
+::: {.doc-callout .science-note}
+#### 🔬 Behind the Science
+
+Explain the biological reasoning here.
+:::
+
+
+::: {.doc-callout .command-note}
+#### 💻 Command Breakdown
+
+Explain the command-line arguments here.
+:::
+
+
+::: {.doc-callout .output-note}
+#### ✅ Expected Output
+
+Describe the expected files or results here.
+:::
+

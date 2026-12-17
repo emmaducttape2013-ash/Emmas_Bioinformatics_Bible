@@ -1,0 +1,77 @@
+project:
+  type: website
+  output-dir: _site
+
+  render:
+    - "**/*.qmd"
+    - "!templates/**"
+
+  resources:
+    - "downloads/**"
+    - "js/**"
+    - "script-templates/**"
+
+website:
+  title: "Emma's Bioinformatics Bible"
+  search: true
+
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: toolkit/index.qmd
+        text: Toolkit
+    right:
+      - icon: github
+        text: Resources
+        href: resources/index.qmd
+
+  sidebar:
+    style: docked
+    search: false
+    collapse-level: 1
+    contents:
+      - href: index.qmd
+        text: Introduction
+
+      - section: "Getting Started"
+        contents:
+          - getting-started/terminal.qmd
+          - getting-started/hpcc.qmd
+          - getting-started/conda.qmd
+
+      - section: "Analysis Pipelines"
+        contents:
+          - pipelines/plasmidsaurus/index.qmd
+          - pipelines/htgts/index.qmd
+          - pipelines/3c-htgts/index.qmd
+          - pipelines/chip-seq/index.qmd
+          - pipelines/pro-seq/index.qmd
+          - pipelines/rna-seq/index.qmd
+          - pipelines/proteomics/index.qmd
+
+      - section: "Resources"
+        contents:
+          - reference-genomes/index.qmd
+          - scripts/index.qmd
+          - troubleshooting/index.qmd
+          - data-submission/index.qmd
+          - resources/index.qmd
+
+  page-footer:
+    left: "Created by Emma Bush"
+    right: "Built with Quarto · Happy analyzing!"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    code-copy: true
+    code-overflow: scroll
+    smooth-scroll: true
+    highlight-style: dracula
+
+
+
+

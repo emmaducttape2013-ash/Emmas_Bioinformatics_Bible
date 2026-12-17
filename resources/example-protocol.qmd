@@ -1,0 +1,243 @@
+
+---
+title: "ChIP-seq Read Alignment"
+description: "Aligning paired-end sequencing reads to a reference genome using Bowtie2."
+toc: true
+toc-depth: 3
+number-sections: false
+---
+
+::: {.protocol-tags}
+
+[ChIP-seq]{.protocol-tag .tag-analysis}
+[HPCC]{.protocol-tag .tag-platform}
+[Bash]{.protocol-tag .tag-language}
+[Paired-end]{.protocol-tag .tag-sequencing}
+
+:::
+
+::: {.protocol-updated}
+Last updated: December 16, 2026
+:::
+
+## Overview
+
+Read alignment is the process of determining where
+sequencing reads originated within a reference genome.
+
+For ChIP-seq experiments, aligned reads allow us to
+investigate the genomic distribution of a protein
+or histone modification of interest.
+
+## Workflow Overview
+
+```{=html}
+<div class="workflow-box">
+    <div class="workflow-diagram">
+
+        <div class="workflow-step step-blue">
+            <strong>FASTQ</strong>
+            <small>Trimmed reads</small>
+        </div>
+
+        <div class="workflow-arrow">&rarr;</div>
+
+        <div class="workflow-step step-periwinkle">
+            <strong>Bowtie2</strong>
+            <small>Alignment</small>
+        </div>
+
+        <div class="workflow-arrow">&rarr;</div>
+
+        <div class="workflow-step step-indigo">
+            <strong>SAMtools</strong>
+            <small>Sorting</small>
+        </div>
+
+        <div class="workflow-arrow">&rarr;</div>
+
+        <div class="workflow-step step-lavender">
+            <strong>BAM</strong>
+            <small>Sorted alignments</small>
+        </div>
+
+    </div>
+</div>
+```
+
+## Prerequisites
+
+### Input Files
+
+| File | Description |
+|---|---|
+| sample_R1.fq.gz | Forward sequencing reads |
+| sample_R2.fq.gz | Reverse sequencing reads |
+| Reference index | Bowtie2 reference genome index |
+
+::: {.software-box}
+
+### 📦 Required Software
+
+| Software | Version | Purpose |
+|---|---|---|
+| Bowtie2 | [2.5.1]{.software-version} | Read alignment |
+| SAMtools | [1.18]{.software-version} | BAM processing |
+
+```bash
+module load Bowtie2/2.5.1
+module load SAMtools/1.18
+```
+
+:::
+
+## Step 1. Align Sequencing Reads
+
+::: {.doc-callout .science-note}
+#### 🔬 Behind the Science
+
+Sequencing reads generated during a ChIP-seq experiment
+represent DNA fragments enriched during immunoprecipitation.
+
+By aligning these reads to a reference genome, we can
+identify genomic regions enriched for the protein or
+histone modification of interest.
+:::
+
+### Alignment Command
+
+```bash
+bowtie2 \
+    -x "$genome_index" \
+    -1 sample_R1.fq.gz \
+    -2 sample_R2.fq.gz \
+    -p 8 \
+    -S sample.sam \
+    2> sample_alignment.log
+```
+
+::: {.doc-callout .command-note}
+#### 💻 Command Breakdown
+
+| Argument | Description |
+|---|---|
+| `-x` | Reference genome index prefix |
+| `-1` | Forward sequencing reads |
+| `-2` | Reverse sequencing reads |
+| `-p` | Number of alignment threads |
+| `-S` | Output SAM file |
+| `2>` | Redirect standard error to a log file |
+:::
+
+::: {.doc-callout .important-note}
+#### ⚠️ Important
+
+Always verify that the reference genome matches the
+genome assembly used in downstream analyses.
+
+For example, mm9 and mm10 coordinates are not
+interchangeable.
+:::
+
+::: {.doc-callout .output-note}
+#### ✅ Expected Output
+
+The alignment command should generate:
+
+- `sample.sam`
+- `sample_alignment.log`
+
+The alignment log contains the overall alignment rate
+and additional mapping statistics.
+:::
+
+## Step 2. Sort and Index Alignments
+
+```bash
+samtools sort -@ 8 \
+    -o sample_sorted.bam \
+    sample.sam
+
+samtools index sample_sorted.bam
+```
+
+::: {.doc-callout .emma-note}
+#### 💡 Emma's Notes
+
+Always check your alignment statistics before moving
+on to downstream analysis.
+
+Saving alignment logs makes it much easier to
+troubleshoot unexpected results later.
+:::
+
+## Quality Control
+
+Check that the BAM file is intact:
+
+```bash
+samtools quickcheck -v sample_sorted.bam
+```
+
+Generate alignment statistics:
+
+```bash
+samtools flagstat sample_sorted.bam
+```
+
+## Troubleshooting
+
+::: {.doc-callout .troubleshooting-note}
+#### 🐛 Reference Index Not Found
+
+**Possible cause:**
+
+The reference genome index path is incorrect, or
+the index has not been built.
+
+**Solution:**
+
+Verify that the Bowtie2 index files exist and that
+the supplied index prefix is correct.
+:::
+
+## Output Files
+
+| File | Description |
+|---|---|
+| sample.sam | Unsorted alignments |
+| sample_sorted.bam | Coordinate-sorted alignments |
+| sample_sorted.bam.bai | BAM index |
+| sample_alignment.log | Alignment statistics |
+
+## Downloadable Scripts
+
+```{=html}
+<div class="script-card">
+
+    <div class="script-icon">
+        &lt;/&gt;
+    </div>
+
+    <div class="script-info">
+        <div class="script-name">
+            test_script.sh
+        </div>
+        <div class="script-description">
+            Bash · Example download
+        </div>
+    </div>
+
+    <a class="script-download"
+       href="../downloads/test/test_script.sh"
+       download>
+        Download &darr;
+    </a>
+
+</div>
+```
+
+## References and Resources
+
+- [Bowtie2 Documentation](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml)
+- [SAMtools Documentation](https://www.htslib.org/doc/samtools.html)
