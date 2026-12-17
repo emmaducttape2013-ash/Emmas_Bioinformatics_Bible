@@ -1,48 +1,5 @@
 [
   {
-    "objectID": "reference-genomes/index.html",
-    "href": "reference-genomes/index.html",
-    "title": "Reference Genomes",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Resources",
-      "Reference Genomes"
-    ]
-  },
-  {
-    "objectID": "scripts/index.html",
-    "href": "scripts/index.html",
-    "title": "Script Library",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Resources",
-      "Script Library"
-    ]
-  },
-  {
-    "objectID": "getting-started/conda.html",
-    "href": "getting-started/conda.html",
-    "title": "Conda Environments",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Getting Started",
-      "Conda Environments"
-    ]
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "About this site"
-  },
-  {
     "objectID": "troubleshooting/index.html",
     "href": "troubleshooting/index.html",
     "title": "Troubleshooting",
@@ -55,204 +12,60 @@
     ]
   },
   {
-    "objectID": "pipelines/proteomics/index.html",
-    "href": "pipelines/proteomics/index.html",
-    "title": "Proteomics",
+    "objectID": "toolkit/chipseq.html",
+    "href": "toolkit/chipseq.html",
+    "title": "ChIP-seq Analysis Builder",
     "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Analysis Pipelines",
-      "Proteomics"
-    ]
+    "text": "ChIP-seq HPCC Bash Paired-end Spike-in"
   },
   {
-    "objectID": "pipelines/htgts/index.html",
-    "href": "pipelines/htgts/index.html",
-    "title": "HTGTS",
+    "objectID": "toolkit/chipseq.html#analysis-workflow",
+    "href": "toolkit/chipseq.html#analysis-workflow",
+    "title": "ChIP-seq Analysis Builder",
+    "section": "Analysis Workflow",
+    "text": "Analysis Workflow\n\n    \n\n        \n            Project Setup\n        \n\n        →\n\n        \n            Alignment\n        \n\n        →\n\n        \n            Fragment Counts\n        \n\n        →\n\n        \n            Calculate Factors\n        \n\n        →\n\n        \n            Normalize\n        \n\n    \n\n\n🔬 About this pipeline\nThis workflow uses a combined mouse (mm9) and Drosophila (dm6) reference genome to align ChIP-seq reads, quantify spike-in fragments, and generate spike-in-normalized signal tracks."
+  },
+  {
+    "objectID": "toolkit/chipseq.html#step-1-project-configuration",
+    "href": "toolkit/chipseq.html#step-1-project-configuration",
+    "title": "ChIP-seq Analysis Builder",
+    "section": "Step 1: Project Configuration",
+    "text": "Step 1: Project Configuration\n\n\n    📁 Project Information\n\n    \n\n        \n            NGS Project ID\n            \n        \n\n        \n            \n                Parent Directory\n            \n            \n        \n\n    \n\n    \n        Project Directory\n        Not configured\n    \n\n    🧪 Sample Information\n\n    \n        \n            Sample names (one per line)\n        \n        \n    \n\n    \n\n        \n            Total Samples\n            0\n        \n\n        \n            SLURM Array\n            —\n        \n\n    \n\n    💻 SLURM Resources\n\n    \n\n        \n            CPUs\n            \n        \n\n        \n            Memory (GB)\n            \n        \n\n        \n            Walltime\n            \n        \n\n        \n            \n                Email (optional)\n            \n            \n        \n\n    \n\n    \n\n        ⚙️ Advanced Analysis Settings\n\n        \n\n            \n                \n                    Combined Bowtie2 Index\n                \n                \n            \n\n            \n                \n                    Chromosome Sizes File\n                \n                \n            \n\n            \n                \n                    Minimum Read Length\n                \n                \n            \n\n            \n                MAPQ Threshold\n                \n            \n\n            \n                MACS2 q-value\n                \n            \n\n        \n\n    \n\n    Generated Sample Array"
+  },
+  {
+    "objectID": "toolkit/chipseq.html#step-2-alignment-and-peak-calling",
+    "href": "toolkit/chipseq.html#step-2-alignment-and-peak-calling",
+    "title": "ChIP-seq Analysis Builder",
+    "section": "Step 2: Alignment and Peak Calling",
+    "text": "Step 2: Alignment and Peak Calling\nThis script performs adapter trimming, combined mouse and Drosophila alignment, duplicate removal, mapping quality filtering, peak calling, and pre-spike-normalization bigWig generation.\n\n\n    🧬 Alignment Script\n\n    \n        Generated Filename\n        Not configured\n    \n\n    💻 Generated Script\n\n    Loading template...\n\n    \n\n        \n            Copy Script\n        \n\n        \n            Download .sh\n        \n\n    \n\n    \n\n\n\n\n⚠️ Before submitting\nReview the generated script and verify that the reference files and sample directories exist on the HPCC.\nCreate the logs directory in the project directory before submitting the script with sbatch."
+  },
+  {
+    "objectID": "toolkit/chipseq.html#step-3-spike-in-fragment-quantification",
+    "href": "toolkit/chipseq.html#step-3-spike-in-fragment-quantification",
+    "title": "ChIP-seq Analysis Builder",
+    "section": "Step 3: Spike-in Fragment Quantification",
+    "text": "Step 3: Spike-in Fragment Quantification\nAfter all alignment jobs have completed successfully, use this script to quantify the number of properly paired mouse and Drosophila fragments in each sample.\nThe resulting TSV file will be used to calculate sample-specific spike-in normalization factors.\n\n\n    📊 Fragment-Counting Script\n\n    \n        Generated Filename\n        \n            Not configured\n        \n    \n\n    \n        Expected Output\n        \n            Not configured\n        \n    \n\n    💻 Generated Script\n\n    Loading template...\n\n    \n\n        \n            Copy Script\n        \n\n        \n            Download .sh\n        \n\n    \n\n    \n\n\n\n⚠️ Before running\nAll alignment jobs must finish successfully before running the fragment-counting script.\nThe script requires both the mouse and Drosophila BAM files generated during Step 2.\n\n\n💻 Running the script\nTransfer the downloaded script to the Parent Directory on the HPCC and run it using Bash in an appropriate compute environment.\nbash get_spike_norm_factors.sh\n\n\n📁 Expected output\nThe resulting TSV file contains three columns:\n\nSample\nMouse_fragments\nFly_fragments\n\nDownload this file from the HPCC for use in the spike-in normalization calculator."
+  },
+  {
+    "objectID": "toolkit/chipseq.html#step-4-spike-in-normalization-calculator",
+    "href": "toolkit/chipseq.html#step-4-spike-in-normalization-calculator",
+    "title": "ChIP-seq Analysis Builder",
+    "section": "Step 4: Spike-in Normalization Calculator",
+    "text": "Step 4: Spike-in Normalization Calculator\nUpload the fragment-counting TSV generated in Step 3 to calculate sample-specific spike-in normalization factors.\nAll calculations are performed locally in your browser. Your experimental data is not uploaded to a server.\n\n\n    📊 Spike-in Normalization Calculator\n\n    \n\n        📁\n\n        Upload Fragment Counts\n\n        \n            Select the TSV file generated by the\n            fragment-counting script.\n        \n\n        \n\n        \n            No file selected\n        \n\n    \n\n    \n    \n\n    \n\n        📋 Dataset Summary\n\n        \n\n            \n                Samples in File\n                0\n            \n\n            \n                Matched Samples\n                0\n            \n\n            \n                Total Mouse Fragments\n                0\n            \n\n            \n                Total Fly Fragments\n                0\n            \n\n        \n\n        🔍 Validation Results\n\n        \n        \n\n        🧬 Fragment Counts\n\n        \n\n            \n\n\n\nSample\nMouse Fragments\nFly Fragments\nStatus\n\n\n\n\n\n\n\n        \n\n\n\n    🧮 Normalization Method\n\n    \n\n        Mouse % = Mouse / (Mouse + Fly) × 100\n\n        Fly % = Fly / (Mouse + Fly) × 100\n\n        Normalization Factor = 1,000,000 / Fly\n\n    \n\n    \n\n        \n            Mean Fly Percentage\n            —\n        \n\n        \n            Median Fly Percentage\n            —\n        \n\n        \n            Minimum Normalization Factor\n            —\n        \n\n        \n            Maximum Normalization Factor\n            —\n        \n\n    \n\n\n    \n\n        \n            Display Order\n        \n\n        \n\n            \n                Project sample order\n            \n\n            \n                Fly percentage: low to high\n            \n\n            \n                Fly percentage: high to low\n            \n\n            \n                Normalization factor: low to high\n            \n\n            \n                Normalization factor: high to low\n            \n\n        \n\n    \n\n\n    \n\n        🧬 Relative Fragment Distribution\n\n        \n            Percentage of mouse and Drosophila fragments\n            among the counted fragments from both genomes.\n        \n\n        \n\n            \n                \n                Mouse\n            \n\n            \n                \n                Drosophila\n            \n\n        \n\n        \n\n    \n\n\n    \n\n        📊 Normalization Factors\n\n        \n            The dashed reference line indicates a\n            normalization factor of 1.\n        \n\n        \n\n    \n\n\n    📋 Calculated Results\n\n    \n\n        \n\n\n\nSample\nTotal Fragments\nMouse %\nFly %\nNorm Factor\n\n\n\n\n\n\n\n    \n\n    \n        Percentages are displayed to two decimal places.\n        Normalization factors are displayed to nine decimal\n        places. Calculations retain full available precision.\n    \n\n\n\n        \n\n            \n                Clear Data\n            \n\n        \n\n    \n\n\n\n🧬 Why validate fragment counts?\nSpike-in normalization depends on accurately quantifying fragments originating from the experimental and spike-in genomes.\nMissing samples, incorrect sample identities, or zero spike-in fragment counts can prevent reliable normalization.\nAlways review the fragment counts before calculating normalization factors."
+  },
+  {
+    "objectID": "resources/script-generator-test.html",
+    "href": "resources/script-generator-test.html",
+    "title": "Script Generator Playground",
     "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Analysis Pipelines",
-      "HTGTS"
-    ]
+    "text": "Customize your job parameters and download a personalized submission script.\n\n\n    \n\n    \n\n        \n            Job Name\n            \n        \n\n        \n            CPUs\n            \n        \n\n        \n            Memory (GB)\n            \n        \n\n        \n            Walltime\n            \n        \n\n    \n\n    \n\n    \n\n    \n\n        \n            Copy Script\n        \n\n        \n            Download .sh"
   },
   {
-    "objectID": "pipelines/index.html",
-    "href": "pipelines/index.html",
-    "title": "Analysis Pipelines",
+    "objectID": "resources/script-generator-test.html#slurm-script-generator",
+    "href": "resources/script-generator-test.html#slurm-script-generator",
+    "title": "Script Generator Playground",
     "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development."
-  },
-  {
-    "objectID": "pipelines/pro-seq/index.html",
-    "href": "pipelines/pro-seq/index.html",
-    "title": "PRO-seq",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Analysis Pipelines",
-      "PRO-seq"
-    ]
-  },
-  {
-    "objectID": "resources/index.html",
-    "href": "resources/index.html",
-    "title": "Additional Resources",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Resources",
-      "Additional Resources"
-    ]
-  },
-  {
-    "objectID": "pipelines/rna-seq/index.html",
-    "href": "pipelines/rna-seq/index.html",
-    "title": "RNA-seq",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Analysis Pipelines",
-      "RNA-seq"
-    ]
-  },
-  {
-    "objectID": "pipelines/chip-seq/index.html",
-    "href": "pipelines/chip-seq/index.html",
-    "title": "ChIP-seq",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Analysis Pipelines",
-      "ChIP-seq"
-    ]
-  },
-  {
-    "objectID": "pipelines/3c-htgts/index.html",
-    "href": "pipelines/3c-htgts/index.html",
-    "title": "3C-HTGTS",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Analysis Pipelines",
-      "3C-HTGTS"
-    ]
-  },
-  {
-    "objectID": "pipelines/plasmidsaurus/index.html",
-    "href": "pipelines/plasmidsaurus/index.html",
-    "title": "Plasmidsaurus",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Analysis Pipelines",
-      "Plasmidsaurus"
-    ]
-  },
-  {
-    "objectID": "index.html#welcome",
-    "href": "index.html#welcome",
-    "title": "Emma’s Bioinformatics Bible",
-    "section": "Welcome!",
-    "text": "Welcome!\nWelcome to my collection of bioinformatics protocols, analysis pipelines, scripts, and troubleshooting notes!\nThis resource was created to document the workflows, tools, and lessons learned throughout my research. Whether you are running your first sequencing analysis or troubleshooting a particularly stubborn script, I hope you find something useful here.",
-    "crumbs": [
-      "Home",
-      "Introduction"
-    ]
-  },
-  {
-    "objectID": "index.html#explore",
-    "href": "index.html#explore",
-    "title": "Emma’s Bioinformatics Bible",
-    "section": "Explore the documentation",
-    "text": "Explore the documentation\n\n\n    \n\n        \n            \n            \n            \n            \n        \n\n        Analysis Pipelines\n        \n            Step-by-step workflows for processing and\n            analyzing sequencing and proteomics data.\n        \n        Explore pipelines →\n\n    \n\n    \n\n        \n            \n            \n            \n        \n\n        Script Library\n        \n            Reusable Bash, Python, R, and SLURM scripts\n            for common bioinformatics tasks.\n        \n        Browse scripts →\n\n    \n\n    \n\n        \n            \n            \n            \n            \n        \n\n        HPCC Guide\n        \n            Navigate the cluster, manage software,\n            submit jobs, and monitor computing resources.\n        \n        Get started →\n\n    \n\n    \n\n        \n            \n            \n            \n            \n            \n        \n\n        Troubleshooting\n        \n            Common errors, unexpected results,\n            and solutions learned the hard way.\n        \n        Find solutions →\n\n    \n\n    \n\n        \n            \n            \n            \n            \n        \n\n        Reference Genomes\n        \n            Download, index, modify, and build\n            reference genomes for custom analyses.\n        \n        Explore genomes →\n\n    \n\n    \n\n        \n            \n            \n            \n        \n\n        Data Submission\n        \n            Prepare sequencing and proteomics datasets\n            for submission to public repositories.\n        \n        Submission guides →",
-    "crumbs": [
-      "Home",
-      "Introduction"
-    ]
-  },
-  {
-    "objectID": "index.html#about-this-resource",
-    "href": "index.html#about-this-resource",
-    "title": "Emma’s Bioinformatics Bible",
-    "section": "About this resource",
-    "text": "About this resource\nThis website is a living collection of bioinformatics knowledge developed through hands-on research.\nProtocols will continue to evolve as new tools, methods, and troubleshooting experiences are added.\n\n    emma@hpcc:~$\n    echo \"Happy analyzing!\"\n    \n    Happy analyzing!",
-    "crumbs": [
-      "Home",
-      "Introduction"
-    ]
-  },
-  {
-    "objectID": "getting-started/terminal.html",
-    "href": "getting-started/terminal.html",
-    "title": "Terminal Basics",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Getting Started",
-      "Terminal Basics"
-    ]
-  },
-  {
-    "objectID": "getting-started/hpcc.html",
-    "href": "getting-started/hpcc.html",
-    "title": "HPCC Guide",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Getting Started",
-      "HPCC Guide"
-    ]
-  },
-  {
-    "objectID": "data-submission/index.html",
-    "href": "data-submission/index.html",
-    "title": "Data Submission",
-    "section": "",
-    "text": "Note\n\n\n\nThis section is currently under development.",
-    "crumbs": [
-      "Home",
-      "Resources",
-      "Data Submission"
-    ]
-  },
-  {
-    "objectID": "resources/design-system.html",
-    "href": "resources/design-system.html",
-    "title": "Documentation Design System",
-    "section": "",
-    "text": "Always check your alignment statistics before moving on to downstream analysis.\nIt is much easier to troubleshoot a poor-quality BAM file before spending hours running peak calling."
-  },
-  {
-    "objectID": "resources/design-system.html#protocol-metadata",
-    "href": "resources/design-system.html#protocol-metadata",
-    "title": "Documentation Design System",
-    "section": "Protocol Metadata",
-    "text": "Protocol Metadata\n\nChIP-seq HPCC Bash Paired-end\n\n\nLast updated: December 16, 2026\n\n\n📦 Required Software\n\n\n\nSoftware\nVersion\nPurpose\n\n\n\n\nCutadapt\n5.0\nAdapter trimming\n\n\nBowtie2\n2.5.1\nRead alignment\n\n\nSAMtools\n1.18\nBAM processing\n\n\ndeepTools\n3.5.5\nSignal analysis\n\n\n\nmodule load cutadapt/5.0\nmodule load Bowtie2/2.5.1\nmodule load SAMtools/1.18\nmodule load deepTools/3.5.5"
-  },
-  {
-    "objectID": "resources/design-system.html#workflow-diagram",
-    "href": "resources/design-system.html#workflow-diagram",
-    "title": "Documentation Design System",
-    "section": "Workflow Diagram",
-    "text": "Workflow Diagram\n\n\n    Read Processing Workflow\n\n    \n\n        \n            FASTQ\n            Raw reads\n        \n\n        →\n\n        \n            FASTQ\n            Trimmed reads\n        \n\n        →\n\n        \n            SAM\n            Aligned reads\n        \n\n        →\n\n        \n            BAM\n            Processed reads"
-  },
-  {
-    "objectID": "resources/design-system.html#downloadable-script-cards",
-    "href": "resources/design-system.html#downloadable-script-cards",
-    "title": "Documentation Design System",
-    "section": "Downloadable Script Cards",
-    "text": "Downloadable Script Cards\n\n\n    \n        &lt;/&gt;\n    \n\n    \n\n        \n            test_script.sh\n        \n\n        \n            Bash · Test download functionality\n        \n\n    \n\n    \n        Download ↓"
+    "text": "Customize your job parameters and download a personalized submission script.\n\n\n    \n\n    \n\n        \n            Job Name\n            \n        \n\n        \n            CPUs\n            \n        \n\n        \n            Memory (GB)\n            \n        \n\n        \n            Walltime\n            \n        \n\n    \n\n    \n\n    \n\n    \n\n        \n            Copy Script\n        \n\n        \n            Download .sh"
   },
   {
     "objectID": "resources/example-protocol.html",
@@ -332,18 +145,247 @@
     "text": "References and Resources\n\nBowtie2 Documentation\nSAMtools Documentation"
   },
   {
-    "objectID": "resources/script-generator-test.html",
-    "href": "resources/script-generator-test.html",
-    "title": "Script Generator Playground",
+    "objectID": "reference-genomes/index.html",
+    "href": "reference-genomes/index.html",
+    "title": "Reference Genomes",
     "section": "",
-    "text": "Customize your job parameters and download a personalized submission script.\n\n\n    \n\n    \n\n        \n            Job Name\n            \n        \n\n        \n            CPUs\n            \n        \n\n        \n            Memory (GB)\n            \n        \n\n        \n            Walltime\n            \n        \n\n    \n\n    \n\n    \n\n    \n\n        \n            Copy Script\n        \n\n        \n            Download .sh"
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Reference Genomes"
+    ]
   },
   {
-    "objectID": "resources/script-generator-test.html#slurm-script-generator",
-    "href": "resources/script-generator-test.html#slurm-script-generator",
-    "title": "Script Generator Playground",
+    "objectID": "pipelines/proteomics/index.html",
+    "href": "pipelines/proteomics/index.html",
+    "title": "Proteomics",
     "section": "",
-    "text": "Customize your job parameters and download a personalized submission script.\n\n\n    \n\n    \n\n        \n            Job Name\n            \n        \n\n        \n            CPUs\n            \n        \n\n        \n            Memory (GB)\n            \n        \n\n        \n            Walltime\n            \n        \n\n    \n\n    \n\n    \n\n    \n\n        \n            Copy Script\n        \n\n        \n            Download .sh"
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Analysis Pipelines",
+      "Proteomics"
+    ]
+  },
+  {
+    "objectID": "pipelines/plasmidsaurus/index.html",
+    "href": "pipelines/plasmidsaurus/index.html",
+    "title": "Plasmidsaurus",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Analysis Pipelines",
+      "Plasmidsaurus"
+    ]
+  },
+  {
+    "objectID": "pipelines/htgts/index.html",
+    "href": "pipelines/htgts/index.html",
+    "title": "HTGTS",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Analysis Pipelines",
+      "HTGTS"
+    ]
+  },
+  {
+    "objectID": "pipelines/3c-htgts/index.html",
+    "href": "pipelines/3c-htgts/index.html",
+    "title": "3C-HTGTS",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Analysis Pipelines",
+      "3C-HTGTS"
+    ]
+  },
+  {
+    "objectID": "getting-started/terminal.html",
+    "href": "getting-started/terminal.html",
+    "title": "Terminal Basics",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Getting Started",
+      "Terminal Basics"
+    ]
+  },
+  {
+    "objectID": "getting-started/conda.html",
+    "href": "getting-started/conda.html",
+    "title": "Conda Environments",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Getting Started",
+      "Conda Environments"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "data-submission/index.html",
+    "href": "data-submission/index.html",
+    "title": "Data Submission",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Data Submission"
+    ]
+  },
+  {
+    "objectID": "getting-started/hpcc.html",
+    "href": "getting-started/hpcc.html",
+    "title": "HPCC Guide",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Getting Started",
+      "HPCC Guide"
+    ]
+  },
+  {
+    "objectID": "index.html#welcome",
+    "href": "index.html#welcome",
+    "title": "Emma’s Bioinformatics Bible",
+    "section": "Welcome!",
+    "text": "Welcome!\nWelcome to my collection of bioinformatics protocols, analysis pipelines, scripts, and troubleshooting notes!\nThis resource was created to document the workflows, tools, and lessons learned throughout my research. Whether you are running your first sequencing analysis or troubleshooting a particularly stubborn script, I hope you find something useful here.",
+    "crumbs": [
+      "Home",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#explore",
+    "href": "index.html#explore",
+    "title": "Emma’s Bioinformatics Bible",
+    "section": "Explore the documentation",
+    "text": "Explore the documentation\n\n\n    \n\n        \n            \n            \n            \n            \n        \n\n        Analysis Pipelines\n        \n            Step-by-step workflows for processing and\n            analyzing sequencing and proteomics data.\n        \n        Explore pipelines →\n\n    \n\n    \n\n        \n            \n            \n            \n        \n\n        Script Library\n        \n            Reusable Bash, Python, R, and SLURM scripts\n            for common bioinformatics tasks.\n        \n        Browse scripts →\n\n    \n\n    \n\n        \n            \n            \n            \n            \n        \n\n        HPCC Guide\n        \n            Navigate the cluster, manage software,\n            submit jobs, and monitor computing resources.\n        \n        Get started →\n\n    \n\n    \n\n        \n            \n            \n            \n            \n            \n        \n\n        Troubleshooting\n        \n            Common errors, unexpected results,\n            and solutions learned the hard way.\n        \n        Find solutions →\n\n    \n\n    \n\n        \n            \n            \n            \n            \n        \n\n        Reference Genomes\n        \n            Download, index, modify, and build\n            reference genomes for custom analyses.\n        \n        Explore genomes →\n\n    \n\n    \n\n        \n            \n            \n            \n        \n\n        Data Submission\n        \n            Prepare sequencing and proteomics datasets\n            for submission to public repositories.\n        \n        Submission guides →",
+    "crumbs": [
+      "Home",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#about-this-resource",
+    "href": "index.html#about-this-resource",
+    "title": "Emma’s Bioinformatics Bible",
+    "section": "About this resource",
+    "text": "About this resource\nThis website is a living collection of bioinformatics knowledge developed through hands-on research.\nProtocols will continue to evolve as new tools, methods, and troubleshooting experiences are added.\n\n    emma@hpcc:~$\n    echo \"Happy analyzing!\"\n    \n    Happy analyzing!",
+    "crumbs": [
+      "Home",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "pipelines/chip-seq/index.html",
+    "href": "pipelines/chip-seq/index.html",
+    "title": "ChIP-seq",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Analysis Pipelines",
+      "ChIP-seq"
+    ]
+  },
+  {
+    "objectID": "pipelines/index.html",
+    "href": "pipelines/index.html",
+    "title": "Analysis Pipelines",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development."
+  },
+  {
+    "objectID": "pipelines/pro-seq/index.html",
+    "href": "pipelines/pro-seq/index.html",
+    "title": "PRO-seq",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Analysis Pipelines",
+      "PRO-seq"
+    ]
+  },
+  {
+    "objectID": "pipelines/rna-seq/index.html",
+    "href": "pipelines/rna-seq/index.html",
+    "title": "RNA-seq",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Analysis Pipelines",
+      "RNA-seq"
+    ]
+  },
+  {
+    "objectID": "resources/design-system.html",
+    "href": "resources/design-system.html",
+    "title": "Documentation Design System",
+    "section": "",
+    "text": "Always check your alignment statistics before moving on to downstream analysis.\nIt is much easier to troubleshoot a poor-quality BAM file before spending hours running peak calling."
+  },
+  {
+    "objectID": "resources/design-system.html#protocol-metadata",
+    "href": "resources/design-system.html#protocol-metadata",
+    "title": "Documentation Design System",
+    "section": "Protocol Metadata",
+    "text": "Protocol Metadata\n\nChIP-seq HPCC Bash Paired-end\n\n\nLast updated: December 16, 2026\n\n\n📦 Required Software\n\n\n\nSoftware\nVersion\nPurpose\n\n\n\n\nCutadapt\n5.0\nAdapter trimming\n\n\nBowtie2\n2.5.1\nRead alignment\n\n\nSAMtools\n1.18\nBAM processing\n\n\ndeepTools\n3.5.5\nSignal analysis\n\n\n\nmodule load cutadapt/5.0\nmodule load Bowtie2/2.5.1\nmodule load SAMtools/1.18\nmodule load deepTools/3.5.5"
+  },
+  {
+    "objectID": "resources/design-system.html#workflow-diagram",
+    "href": "resources/design-system.html#workflow-diagram",
+    "title": "Documentation Design System",
+    "section": "Workflow Diagram",
+    "text": "Workflow Diagram\n\n\n    Read Processing Workflow\n\n    \n\n        \n            FASTQ\n            Raw reads\n        \n\n        →\n\n        \n            FASTQ\n            Trimmed reads\n        \n\n        →\n\n        \n            SAM\n            Aligned reads\n        \n\n        →\n\n        \n            BAM\n            Processed reads"
+  },
+  {
+    "objectID": "resources/design-system.html#downloadable-script-cards",
+    "href": "resources/design-system.html#downloadable-script-cards",
+    "title": "Documentation Design System",
+    "section": "Downloadable Script Cards",
+    "text": "Downloadable Script Cards\n\n\n    \n        &lt;/&gt;\n    \n\n    \n\n        \n            test_script.sh\n        \n\n        \n            Bash · Test download functionality\n        \n\n    \n\n    \n        Download ↓"
+  },
+  {
+    "objectID": "resources/index.html",
+    "href": "resources/index.html",
+    "title": "Additional Resources",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Additional Resources"
+    ]
+  },
+  {
+    "objectID": "scripts/index.html",
+    "href": "scripts/index.html",
+    "title": "Script Library",
+    "section": "",
+    "text": "Note\n\n\n\nThis section is currently under development.",
+    "crumbs": [
+      "Home",
+      "Resources",
+      "Script Library"
+    ]
   },
   {
     "objectID": "toolkit/index.html",
@@ -365,47 +407,5 @@
     "title": "Bioinformatics Toolkit",
     "section": "General Utilities",
     "text": "General Utilities\n\n\n    \n        💻\n        SLURM Script Generator\n        \n            Create customized HPCC job submission scripts.\n        \n        Open generator →\n    \n\n    \n        🧮\n        Spike-in Normalization Calculator\n        \n            Calculate fragment percentages and\n            spike-in normalization factors.\n        \n        Coming soon\n    \n\n    \n        📁\n        File Utilities\n        \n            Generate checksums, validate FASTQ files,\n            and rename sequencing data.\n        \n        Coming soon"
-  },
-  {
-    "objectID": "toolkit/chipseq.html",
-    "href": "toolkit/chipseq.html",
-    "title": "ChIP-seq Analysis Builder",
-    "section": "",
-    "text": "ChIP-seq HPCC Bash Paired-end Spike-in"
-  },
-  {
-    "objectID": "toolkit/chipseq.html#analysis-workflow",
-    "href": "toolkit/chipseq.html#analysis-workflow",
-    "title": "ChIP-seq Analysis Builder",
-    "section": "Analysis Workflow",
-    "text": "Analysis Workflow\n\n    \n\n        \n            Project Setup\n        \n\n        →\n\n        \n            Alignment\n        \n\n        →\n\n        \n            Fragment Counts\n        \n\n        →\n\n        \n            Calculate Factors\n        \n\n        →\n\n        \n            Normalize\n        \n\n    \n\n\n🔬 About this pipeline\nThis workflow uses a combined mouse (mm9) and Drosophila (dm6) reference genome to align ChIP-seq reads, quantify spike-in fragments, and generate spike-in-normalized signal tracks."
-  },
-  {
-    "objectID": "toolkit/chipseq.html#step-1-project-configuration",
-    "href": "toolkit/chipseq.html#step-1-project-configuration",
-    "title": "ChIP-seq Analysis Builder",
-    "section": "Step 1: Project Configuration",
-    "text": "Step 1: Project Configuration\n\n\n    📁 Project Information\n\n    \n\n        \n            NGS Project ID\n            \n        \n\n        \n            \n                Parent Directory\n            \n            \n        \n\n    \n\n    \n        Project Directory\n        Not configured\n    \n\n    🧪 Sample Information\n\n    \n        \n            Sample names (one per line)\n        \n        \n    \n\n    \n\n        \n            Total Samples\n            0\n        \n\n        \n            SLURM Array\n            —\n        \n\n    \n\n    💻 SLURM Resources\n\n    \n\n        \n            CPUs\n            \n        \n\n        \n            Memory (GB)\n            \n        \n\n        \n            Walltime\n            \n        \n\n        \n            \n                Email (optional)\n            \n            \n        \n\n    \n\n    \n\n        ⚙️ Advanced Analysis Settings\n\n        \n\n            \n                \n                    Combined Bowtie2 Index\n                \n                \n            \n\n            \n                \n                    Chromosome Sizes File\n                \n                \n            \n\n            \n                \n                    Minimum Read Length\n                \n                \n            \n\n            \n                MAPQ Threshold\n                \n            \n\n            \n                MACS2 q-value\n                \n            \n\n        \n\n    \n\n    Generated Sample Array"
-  },
-  {
-    "objectID": "toolkit/chipseq.html#step-2-alignment-and-peak-calling",
-    "href": "toolkit/chipseq.html#step-2-alignment-and-peak-calling",
-    "title": "ChIP-seq Analysis Builder",
-    "section": "Step 2: Alignment and Peak Calling",
-    "text": "Step 2: Alignment and Peak Calling\nThis script performs adapter trimming, combined mouse and Drosophila alignment, duplicate removal, mapping quality filtering, peak calling, and pre-spike-normalization bigWig generation.\n\n\n    🧬 Alignment Script\n\n    \n        Generated Filename\n        Not configured\n    \n\n    💻 Generated Script\n\n    Loading template...\n\n    \n\n        \n            Copy Script\n        \n\n        \n            Download .sh\n        \n\n    \n\n    \n\n\n\n\n⚠️ Before submitting\nReview the generated script and verify that the reference files and sample directories exist on the HPCC.\nCreate the logs directory in the project directory before submitting the script with sbatch."
-  },
-  {
-    "objectID": "toolkit/chipseq.html#step-3-spike-in-fragment-quantification",
-    "href": "toolkit/chipseq.html#step-3-spike-in-fragment-quantification",
-    "title": "ChIP-seq Analysis Builder",
-    "section": "Step 3: Spike-in Fragment Quantification",
-    "text": "Step 3: Spike-in Fragment Quantification\nAfter all alignment jobs have completed successfully, use this script to quantify the number of properly paired mouse and Drosophila fragments in each sample.\nThe resulting TSV file will be used to calculate sample-specific spike-in normalization factors.\n\n\n    📊 Fragment-Counting Script\n\n    \n        Generated Filename\n        \n            Not configured\n        \n    \n\n    \n        Expected Output\n        \n            Not configured\n        \n    \n\n    💻 Generated Script\n\n    Loading template...\n\n    \n\n        \n            Copy Script\n        \n\n        \n            Download .sh\n        \n\n    \n\n    \n\n\n\n⚠️ Before running\nAll alignment jobs must finish successfully before running the fragment-counting script.\nThe script requires both the mouse and Drosophila BAM files generated during Step 2.\n\n\n💻 Running the script\nTransfer the downloaded script to the Parent Directory on the HPCC and run it using Bash in an appropriate compute environment.\nbash get_spike_norm_factors.sh\n\n\n📁 Expected output\nThe resulting TSV file contains three columns:\n\nSample\nMouse_fragments\nFly_fragments\n\nDownload this file from the HPCC for use in the spike-in normalization calculator."
-  },
-  {
-    "objectID": "toolkit/chipseq.html#step-4-spike-in-normalization-calculator",
-    "href": "toolkit/chipseq.html#step-4-spike-in-normalization-calculator",
-    "title": "ChIP-seq Analysis Builder",
-    "section": "Step 4: Spike-in Normalization Calculator",
-    "text": "Step 4: Spike-in Normalization Calculator\nUpload the fragment-counting TSV generated in Step 3 to calculate sample-specific spike-in normalization factors.\nAll calculations are performed locally in your browser. Your experimental data is not uploaded to a server.\n\n\n    📊 Spike-in Normalization Calculator\n\n    \n\n        📁\n\n        Upload Fragment Counts\n\n        \n            Select the TSV file generated by the\n            fragment-counting script.\n        \n\n        \n\n        \n            No file selected\n        \n\n    \n\n    \n    \n\n    \n\n        📋 Dataset Summary\n\n        \n\n            \n                Samples in File\n                0\n            \n\n            \n                Matched Samples\n                0\n            \n\n            \n                Total Mouse Fragments\n                0\n            \n\n            \n                Total Fly Fragments\n                0\n            \n\n        \n\n        🔍 Validation Results\n\n        \n        \n\n        🧬 Fragment Counts\n\n        \n\n            \n\n\n\nSample\nMouse Fragments\nFly Fragments\nStatus\n\n\n\n\n\n\n\n        \n\n\n\n    🧮 Normalization Method\n\n    \n\n        Mouse % = Mouse / (Mouse + Fly) × 100\n\n        Fly % = Fly / (Mouse + Fly) × 100\n\n        Normalization Factor = 1,000,000 / Fly\n\n    \n\n    \n\n        \n            Mean Fly Percentage\n            —\n        \n\n        \n            Median Fly Percentage\n            —\n        \n\n        \n            Minimum Normalization Factor\n            —\n        \n\n        \n            Maximum Normalization Factor\n            —\n        \n\n    \n\n\n    \n\n        \n            Display Order\n        \n\n        \n\n            \n                Project sample order\n            \n\n            \n                Fly percentage: low to high\n            \n\n            \n                Fly percentage: high to low\n            \n\n            \n                Normalization factor: low to high\n            \n\n            \n                Normalization factor: high to low\n            \n\n        \n\n    \n\n\n    \n\n        🧬 Relative Fragment Distribution\n\n        \n            Percentage of mouse and Drosophila fragments\n            among the counted fragments from both genomes.\n        \n\n        \n\n            \n                \n                Mouse\n            \n\n            \n                \n                Drosophila\n            \n\n        \n\n        \n\n    \n\n\n    \n\n        📊 Normalization Factors\n\n        \n            The dashed reference line indicates a\n            normalization factor of 1.\n        \n\n        \n\n    \n\n\n    📋 Calculated Results\n\n    \n\n        \n\n\n\nSample\nTotal Fragments\nMouse %\nFly %\nNorm Factor\n\n\n\n\n\n\n\n    \n\n    \n        Percentages are displayed to two decimal places.\n        Normalization factors are displayed to nine decimal\n        places. Calculations retain full available precision.\n    \n\n\n\n        \n\n            \n                Clear Data\n            \n\n        \n\n    \n\n\n\n🧬 Why validate fragment counts?\nSpike-in normalization depends on accurately quantifying fragments originating from the experimental and spike-in genomes.\nMissing samples, incorrect sample identities, or zero spike-in fragment counts can prevent reliable normalization.\nAlways review the fragment counts before calculating normalization factors."
   }
 ]
